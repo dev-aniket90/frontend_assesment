@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+  /* Shared Base Tokens */
+  --primary-color: #9747ff;
+  --primary-hover: #8236e0;
+  --primary-bg: #f5efff;
+  --primary-text-on-bg: #7f56d9; /* For selected items text */
+
+  /* Light Theme Specific */
+  --sidebar-bg: #f9fafb;
+  --main-bg: #fcfbff;
+  --card-bg: #ffffff;
+  --input-bg: #f9fafb;
+  --border-color: #eaecf0;
+  --text-primary: #101828;
+  --text-secondary: #344054;
+  --text-muted: #667085;
+
+  /* Status Colors */
+  --status-active-bg: #f0fff4;
+  --status-active-text: #22c55e;
+  --status-inactive-bg: #f1f1f1;
+  --status-inactive-text: #6b7280;
+
+  color-scheme: light;
+  color: var(--text-primary);
+  background-color: var(--main-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark {
+  --sidebar-bg: #0c111d; /* Darker sidebar for better contrast */
+  --main-bg: #010409;
+  --card-bg: #101828;
+  --input-bg: #1d2939;
+  --border-color: #1f2a37;
+  --text-primary: #f9fafb;
+  --text-secondary: #d0d5dd;
+  --text-muted: #98a2b3;
+
+  --primary-bg: #2d1a4a;
+  --primary-text-on-bg: #9e77ed;
+
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--main-bg);
+  color: var(--text-primary);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* Ant Design Customizations */
+.ant-btn-primary {
+  background-color: var(--primary-color) !important;
+  box-shadow: none !important;
+}
+
+.ant-menu-item-selected {
+  background-color: var(--primary-bg) !important;
+  color: var(--primary-color) !important;
+}
+
+.ant-tabs-ink-bar {
+  background: var(--primary-color) !important;
+}
+
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--primary-color) !important;
+}
+
+/* Component Overrides for Dark Mode Transitions */
+.sidebar-container {
+  background-color: var(--sidebar-bg) !important;
+  border-color: var(--border-color) !important;
+}
+
+.main-content-area {
+  background-color: var(--main-bg) !important;
+}
+
+.card-container {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Table Card Row Styling */
+.product-table .ant-table {
+  background: transparent !important;
+}
+
+.product-table .ant-table-tbody > tr > td {
+  border-bottom: none !important;
+  padding: 16px !important;
+}
+
+.product-table .ant-table-tbody > tr {
+  background-color: var(--card-bg);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.product-table .ant-table-tbody > tr:hover > td {
+  background-color: var(--card-bg) !important;
+  opacity: 0.95;
+}
+
+/* Create gap between rows */
+.product-table table {
+  width: 100% !important;
+  display: block !important;
+}
+
+.product-table .ant-table-tbody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.product-table .ant-table-row {
+  display: flex !important;
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.product-table .ant-table-tbody > tr > td {
+  padding: 12px !important;
+}
+
+.product-table .ant-table-row > td {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Force empty state to take full width of table */
+.product-table .ant-table-placeholder .ant-table-cell {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  border-bottom: none !important;
+}
+
+.product-table .ant-table-row > td:first-child {
+  flex: 0 0 50px;
+}
+
+.product-table .ant-table-row > td:last-child {
+  flex: 0 0 80px;
+  justify-content: flex-end;
+}
+
+/* Custom Carousel Dots for Product Card */
+.custom-carousel-dots {
+  position: absolute !important;
+  bottom: 12px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  display: flex !important;
+  gap: 6px !important;
+  z-index: 10 !important;
+}
+
+.custom-carousel-dots li {
+  width: 6px !important;
+  height: 6px !important;
+  margin: 0 !important;
+}
+
+.custom-carousel-dots li button {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background-color: rgba(255, 255, 255, 0.6) !important;
+  opacity: 1 !important;
+  padding: 0 !important;
+}
+
+.custom-carousel-dots li.slick-active button {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Pagination Styling */
+.product-table .ant-pagination {
+  display: flex !important;
+  width: 100%;
+  align-items: center;
+  padding-top: 24px !important;
+  margin-top: 8px !important;
+  border-top: 1px solid var(--border-color);
+}
+
+.product-table .ant-pagination-total-text {
+  order: 4;
+  margin-left: auto !important;
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-right: 16px !important;
+}
+
+.product-table .ant-pagination-options {
+  order: 5;
+}
+
+.product-table .ant-pagination-prev {
+  order: 1;
+}
+
+.product-table .ant-pagination-item,
+.product-table .ant-pagination-jump-next,
+.product-table .ant-pagination-jump-prev {
+  order: 2;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 6px !important;
+}
+
+.product-table .ant-pagination-item a {
+  color: var(--text-secondary) !important;
+  font-weight: 500;
+}
+
+.product-table .ant-pagination-item-active {
+  border: 1px solid var(--primary-color) !important;
+  background: transparent !important;
+}
+
+.product-table .ant-pagination-item-active a {
+  color: var(--primary-color) !important;
+}
+
+.product-table .ant-pagination-next {
+  order: 3;
+}
+
+/* Prev / Next Arrows */
+.product-table .ant-pagination-prev .ant-pagination-item-link,
+.product-table .ant-pagination-next .ant-pagination-item-link {
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+}
+
+/* Overriding right margin for items so it matches closely */
+.product-table .ant-pagination-item {
+  margin-right: 4px !important;
+}
+
+/* Page Size Selector Styling */
+.product-table .ant-select-selector {
+  border-radius: 6px !important;
+  border: 1px solid var(--border-color) !important;
+  font-size: 13px !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Form Validation Error Styling */
+.ant-form-item-has-error .custom-dragger,
+.ant-form-item-has-error .ant-upload-drag {
+  border-color: #ff4d4f !important;
+  background-color: #fff2f0 !important;
+}
+
+.ant-form-item-has-error .ant-input,
+.ant-form-item-has-error .ant-select-selector {
+  border-color: #ff4d4f !important;
+}
+
+.ant-form-item-has-error .ant-input:focus,
+.ant-form-item-has-error .ant-input-focused,
+.ant-form-item-has-error .ant-select-selector:focus {
+  border-color: #ff4d4f !important;
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
+}
